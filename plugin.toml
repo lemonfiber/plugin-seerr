@@ -3,7 +3,7 @@ schema_version = 1
 [plugin]
 id          = "seerr"
 name        = "Seerr"
-version     = "1.0.0"
+version     = "0.18.0"
 description = "Where the household asks for things"
 without_it  = "Requests come to you in person"
 upstream    = "https://github.com/seerr-team/seerr"
