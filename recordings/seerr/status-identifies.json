@@ -1,10 +1,10 @@
 {
-  "recorded_from": "ghcr.io/seerr-team/seerr@sha256:27602401178d54f1964442287b9f23f67a3fa2252645ee8065839ea1c3f69e45",
+  "recorded_from": "ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
   "note": "Its own version and state, asked for presenting nothing. An answer is the pass: this is the one service a household member reaches without being an operator, so it has a front door that answers before anybody signs in.",
   "request": {"method": "GET", "path": "/api/v1/status"},
   "response": {
     "status": 200,
     "headers": {"content-type": "application/json; charset=utf-8"},
-    "json": {"commitTag": "e2f24cb46079746936516c723b09820360f95113", "restartRequired": false, "version": "3.5.0"}
+    "json": {"commitTag": "18a90b4ed962cc56abc9087e305da5c18a3c7275", "restartRequired": false, "version": "3.5.2"}
   }
 }
