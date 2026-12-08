@@ -32,6 +32,48 @@ replaces    = "seerr"
 LOG_LEVEL = { setting = "seerr:log-level", default = "info" }
 API_KEY   = { secret = "upstream-key" }
 
+[service.egress]
+read_at = "v3.5.2"
+hosts   = [{ host = "api.themoviedb.org", read_from = ["server/api/themoviedb/index.ts:186"] }]
+
+[[service.egress.opens]]
+name      = "Plex sign-in"
+plex_link = "owner"
+hosts     = [{ host = "plex.tv", read_from = ["server/api/plextv.ts:196"] }]
+
+[[service.egress.opens]]
+name     = "TheTVDB metadata"
+settings = ["seerr:tvdb"]
+hosts    = [{ host = "api4.thetvdb.com", read_from = ["server/api/tvdb/index.ts:29"] }]
+
+[[service.egress.opens]]
+name     = "Ratings"
+settings = ["seerr:ratings"]
+hosts    = [
+  { host = "79frdp12pn-dsn.algolia.net", read_from = ["server/api/rating/rottentomatoes.ts:106"] },
+  { host = "api.radarr.video", read_from = ["server/api/rating/imdbRadarrProxy.ts:160"] },
+]
+
+[[service.egress.opens]]
+name     = "Plex watchlist"
+settings = ["seerr:watchlist"]
+hosts    = [{ host = "discover.provider.plex.tv", read_from = ["server/api/plextv.ts:332", "server/api/plextv.ts:420"] }]
+
+[[service.egress.opens]]
+name     = "Anime list"
+settings = ["seerr:anime_list"]
+hosts    = [{ host = "raw.githubusercontent.com", read_from = ["server/api/animelist.ts:10"] }]
+
+[[service.egress.opens]]
+name     = "Artwork cache"
+settings = ["seerr:image_cache"]
+hosts    = [{ host = "image.tmdb.org", read_from = ["server/routes/imageproxy.ts:20"] }]
+
+[[service.egress.opens]]
+name     = "TheTVDB artwork"
+settings = ["seerr:tvdb", "seerr:image_cache"]
+hosts    = [{ host = "artworks.thetvdb.com", read_from = ["server/routes/imageproxy.ts:33"] }]
+
 [[service]]
 id          = "seerr-adapter"
 name        = "Seerr adapter"
