@@ -2,5 +2,15 @@
   "main": {
     "mediaServerType": 4,
     "versionCheck": false
+  },
+  "network": {
+    "proxy": {
+      "enabled": true,
+      "hostname": "seerr-egress",
+      "port": 3128,
+      "useSsl": false,
+      "bypassFilter": "request-gate, jellyfin, emby, plex",
+      "bypassLocalAddresses": true
+    }
   }
 }

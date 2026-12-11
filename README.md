@@ -18,7 +18,10 @@ lemonfiber mints the key Seerr answers its API to, hands it to Seerr as
 `API_KEY` and to the adapter in its `upstream.json`, and to nothing else.
 Seerr starts from `config/seerr/settings.json`, which turns its version check
 off, so Seerr never asks GitHub whether a newer release is out: lemonfiber
-moves Seerr's release by its pin.
+moves Seerr's release by its pin. It also sets Seerr's own proxy to its egress
+service, `seerr-egress` on port 3128, since Seerr reads no `HTTPS_PROXY`. Local
+addresses bypass that proxy, as do the request gate and the media servers
+inside the stack.
 
 ## What is here
 
